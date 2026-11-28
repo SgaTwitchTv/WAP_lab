@@ -1,0 +1,9 @@
+table{
+    background-color: aqua;
+    font-size: larger;
+    margin-bottom: 1em;
+}
+
+td.title {
+    text-decoration: underline;
+}

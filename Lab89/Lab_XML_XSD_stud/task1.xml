@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<book>
+
+    <title subject="HTML">Teach yourself HTML in 21 days</title>
+    <chapter number="1" title="Introduction">
+        <section title="Acknowledgements"/> 
+    </chapter>
+
+    <chapter number="1" title="Web Programming"> 
+        <section title="Why HTML?"/> 
+        <section title="SGML and HTML"/>
+    </chapter>
+</book>
+
+<!-- Your XML document must satisfy the following rules (XSD):
+
+Book
+		The document must contain exactly one <book> element.
+		<book> must contain one <title> element.
+		<book> may contain multiple <chapter> elements.
+		Each <chapter> must appear after <title>.
+
+
+
+Title
+		<title> contains text content.
+		<title> has a subject attribute of type text.
+
+
+Chapter
+		Each <chapter> has:
+			a "number" attribute
+			a "title" attribute
+		<chapter> may contain zero or more <section> elements.
+
+
+Section
+	<section> has no child elements.
+	<section> has only one attribute "title". 
+	
+
+DISCLAIMER: This task is based on and adapted from teaching materials by Prof. Maciej Grzenda,
+including the presentation (ip_lab_9_xml.pdf)	-->

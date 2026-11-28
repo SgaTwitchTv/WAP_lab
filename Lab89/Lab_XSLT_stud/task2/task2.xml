@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<books xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://books.com task2.xsd"
+       xmlns="http://books.com">
+    <book category="IT" url="http://example.com">
+        <title>Introduction to XML</title>
+        <author>John Smith</author>
+        <author>Kate Kowalski</author>
+        <chapter number="1" title="Introductory Chapter">
+            <section title="Section 1" />
+        </chapter>
+    </book>
+    <book category="business">
+        <title>Introduction to Business</title>
+        <author>John Smith</author>
+        <chapter number="1" title="Introductory Chapter" />
+    </book>
+</books>
+
+<!-- 	Transform XML into HTML using HTML from out.html:
+      Generate an HTML page titled "References"
+        Create a table which:
+            Show only books with category="IT"
+            Sort books by title (A-Z)
+            Display a table with:
+                Title - book title
+                Author(s) - list of authors
+                Chapter(s) - nested table with chapter number and title
+        
+Remember to add to the XML file: <?xml-stylesheet href="task2.xsl" type="text/xsl"?>
+
+DISCLAIMER: This task is based on and adapted from teaching materials by Prof. Maciej Grzenda,
+including the presentation "XSLT" (Lab11_ip_lab_10_xslt.pdf)-->

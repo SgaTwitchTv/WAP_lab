@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+
+<myspace:publications xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://www.publications.com task1.xsd"
+xmlns:myspace="http://www.publications.com"
+>
+  <myspace:book>
+    <myspace:title>Year 1984</myspace:title>
+    <myspace:author>George Orwell</myspace:author>
+    <myspace:country>United Kingdom</myspace:country>
+  </myspace:book>
+
+  <myspace:magazine year="1990" issue="January">
+    <myspace:title>CGI developer's journal</myspace:title>
+  </myspace:magazine>
+
+  <myspace:book>
+    <myspace:title>JavaScript Bible</myspace:title>
+    <myspace:author>John Brown</myspace:author>
+    <myspace:country> Poland</myspace:country>
+  </myspace:book>
+  
+</myspace:publications>
+
+<!-- 	Transform XML into HTML using HTML from out.html:
+    Generate an HTML page titled "References" and links the stylesheet style.css.
+	  For each book element, creates a separate HTML table with the columns Title, Author, and Country, filled with data from the XML.
+	  For each magazine element, creates a separate HTML table with the columns Title, Year, and Issue, where Issue is rendered as a link to https://ww2.mini.pw.edu.pl/.
+        
+Remember to add to the XML file: <?xml-stylesheet href="task1.xsl" type="text/xsl"?>
+
+DISCLAIMER: This task is based on and adapted from teaching materials by Prof. Maciej Grzenda,
+including the presentation "XSLT" (Lab11_ip_lab_10_xslt.pdf)-->

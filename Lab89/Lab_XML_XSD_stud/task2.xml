@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<books>
+
+    <book category="IT" url="http://example.com">
+        <title subject="XML">Introduction to XML</title>
+        <author>John Smith</author>
+        <chapter number="1" title="Introductory Chapter">
+            <section title="Section 1" />
+        </chapter>
+    </book>
+
+    <book category="business">
+        <title>Introduction to Business</title>
+        <author>John Smith</author>
+        <chapter number="1" title="Introductory Chapter" />
+    </book>
+</books>
+
+<!-- Your XML document must satisfy the following rules (XSD):
+Root
+		The document must contain one <books> element.
+		<books> may contain one or more <book> elements.
+
+Book
+
+Each <book> element must:
+		have a required category attribute, with one of the values:
+			IT
+			humanities
+			business
+		may have an optional url attribute of type URI
+		contain the following elements in this exact order:
+		1.	<title> (exactly one)
+		2.	<author> (one or more)
+		3.	<chapter> (one or more)
+
+
+Title
+		<title> hass attribute "subject" and text
+
+
+Author
+		<author> contains text only.
+		At least one author is required, multiple authors are allowed 
+
+Chapter
+
+Each <chapter> must:
+		have a required "number" attribute (integer)
+		have a required "title" attribute 
+		contain zero or more <section> elements
+
+
+Section
+
+Each <section>:
+		has no child elements
+		must have a required "title" attribute
+
+Note:
+		Element order matters (sequence is used).
+		At least one chapter per book is required.
+		Category values are case-sensitive (IT != it).
+		<section> elements are optional.
+
+DISCLAIMER: This task is based on and adapted from teaching materials by Prof. Maciej Grzenda,
+including the presentation (ip_lab_9_xml.pdf)	
+ -->
