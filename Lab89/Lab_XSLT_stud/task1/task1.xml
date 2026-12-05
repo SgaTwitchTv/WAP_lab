@@ -1,16 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-
+<?xml-stylesheet type="text/xsl" href="task1.xsl"?>
 
 <myspace:publications xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:schemaLocation="http://www.publications.com task1.xsd"
 xmlns:myspace="http://www.publications.com"
 >
+  <!-- Element -->
   <myspace:book>
+    <!-- Child Elements -->
     <myspace:title>Year 1984</myspace:title>
     <myspace:author>George Orwell</myspace:author>
     <myspace:country>United Kingdom</myspace:country>
   </myspace:book>
-
+  
+  <!-- Attributes are here year and issue -->
   <myspace:magazine year="1990" issue="January">
     <myspace:title>CGI developer's journal</myspace:title>
   </myspace:magazine>
