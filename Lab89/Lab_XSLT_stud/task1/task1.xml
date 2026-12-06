@@ -13,7 +13,7 @@ xmlns:myspace="http://www.publications.com"
     <myspace:country>United Kingdom</myspace:country>
   </myspace:book>
   
-  <!-- Attributes are here year and issue -->
+  <!-- Attributes are  -->
   <myspace:magazine year="1990" issue="January">
     <myspace:title>CGI developer's journal</myspace:title>
   </myspace:magazine>
