@@ -23,13 +23,61 @@
           </thead>
           
           <tbody>
-              <tr>
-                <xsl:value-of />
-              </tr>
+            <!-- Here it selects from where to take the data, then the data is taken in the xml and printed in the template created for it, just like functions in cpp for example -->
+            <xsl:apply-templates select="myspace:books/myspace:book[@category='IT']">
+              <xsl:sort select="myspace:title" data-type="text" order="ascending"/>
+            </xsl:apply-templates>
           </tbody>
         </table>
       </body>
     </html>
+  </xsl:template>
+
+  <xsl:template match="myspace:book">
+    <tr>
+      <td>
+        <xsl:value-of select="myspace:title"/>
+      </td>
+
+      <td>
+        <ul>
+          <xsl:apply-templates select="myspace:author"/>
+        </ul>
+      </td>
+
+      <td>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Number</th>
+              <th scope="col">Title</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <xsl:apply-templates select="myspace:chapter"/>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  </xsl:template>
+
+  <xsl:template match="myspace:author">
+    <li>
+      <xsl:value-of select="."/>
+    </li>
+  </xsl:template>
+
+  <xsl:template match="myspace:chapter">
+    <tr>
+      <td>
+        <xsl:value-of select="@number"/>
+      </td>
+
+      <td>
+        <xsl:value-of select="@title"/>
+      </td>
+    </tr>
   </xsl:template>
 
   <!-- ...but here we are in myspace:book automatically - so not need to navigate via myspace:publications/myspace:book, since initially we are already there -->
