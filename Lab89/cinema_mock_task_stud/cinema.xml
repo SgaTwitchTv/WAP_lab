@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Prepare a document type definition in XML Schema Definition (XSD) format for the following XML code.
+Include the listed constraints. The “cinema” document represents a list of movies with screening information.
+
+The XML structure and content must remain unchanged! Only technical connections (among others: namespace declaration, XSD linking, 
+and XSLT transformation) are allowed. 
+
+### For XML Schema (XSD):
+
+* The XML root element <cinema> contains a list of <movie> elements.
+      There has to be at least 1 <movie> element, the maximum number is unlimited.
+
+* Inside each <movie> element, the child elements MUST appear in the following exact order:
+      1) <title>
+      2) <rating>
+      3) <screening>
+      Any other order of these elements is not accepted by the schema.
+
+* The @genre attribute in <movie> is required and acceptable values are:
+      drama, sci-fi, comedy.
+      The @language attribute is optional and should take a type suitable for the application.
+
+* The <rating> element is empty (has no text content) and has a required attribute @scale.
+      The @scale attribute is an integer value in the range from 1 to 5 (inclusive).
+
+* The <screening> element contains exactly one <time> element and may also contain additional
+      text (e.g. “Room A”) as mixed content.
+
+* Define at least default namespace in XML and XSD. Specify target namespace and 
+      add qualification of elements to XSD. Use schemaLocation to link XSD, using xsi:noNamespaceSchemaLocation is not acceptable. 
+      Your namespace should be identified by URI (URL is fine).
+
+### For XSLT Transformation:
+Use given HTML (cinema.html) structure with CSS (cinema.css), goal is to be as close as possible to visualization.
+*  Display the list of movies in HTML in the form of an unordered list (<ul><li>).
+      For each movie display:
+      - title,
+        - genre,
+        - rating value,
+        - screening room & screening time (text inside the <screening> element).
+
+* Sort movies by @rating in descending order.
+        
+*  If the @language attribute is not present, display the text
+      "Original language not specified" in italic.
+      Otherwise display: "Original language: <language>". 
+      Hint: you can use here `choose` (https://www.w3schools.com/xml/xsl_choose.asp) and 
+      `not()` (https://developer.mozilla.org/en-US/docs/Web/XML/XPath/Reference/Functions/not).
+-->
+
+
+<cinema xmlns="urn:cinema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:cinema cinema.xsd">
+        <movie genre="drama" language="en">
+            <title>The Last Letter</title>
+            <rating scale="5"/>
+            <screening>
+                Room A
+                <time>19:30</time>
+            </screening>
+        </movie>
+
+        <movie genre="sci-fi">
+            <title>Orbit 9</title>
+            <rating scale="3"/>
+            <screening>
+                Room B
+                <time>21:00</time>
+            </screening>
+        </movie>
+
+        <movie genre="comedy" language="pl">
+            <title>Weekend Plan</title>
+            <rating scale="4"/>
+            <screening>
+                Room C
+                <time>20:30</time>
+            </screening>
+        </movie>
+</cinema>
