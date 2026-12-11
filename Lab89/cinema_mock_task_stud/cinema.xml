@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="cinema.xsl"?>
 <!--
 Prepare a document type definition in XML Schema Definition (XSD) format for the following XML code.
 Include the listed constraints. The “cinema” document represents a list of movies with screening information.
