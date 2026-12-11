@@ -1,10 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:cinema" targetNamespace="urn:cinema" elementFormDefault="qualified">
-
+   
+    <!-- We start with the main element - cinema -->
     <xs:element name="cinema">
+        <!-- Cinema contains child elements - here only movie -->
+        <!-- Complex type - it contains something more than just plain text -->
         <xs:complexType>
             <xs:sequence>
-                <xs:element name="movie" minOccurs="1" maxOccurs="unbounded"/>
+                <xs:element name="movie" minOccurs="1" maxOccurs="unbounded">
+                    <xs:complexType>    <!-- Here we approve only a sequence in this exact form... -->
+                                        <!-- ...and we approve it in this exact schema (attributes etc.) -->
+                        
+                        <!-- Each movie got 3 elements in this exact sequence, and attributes specified below that -->
+                        <xs:sequence>
+                            <!-- It got a title... -->
+                            <xs:element name="title" type="xs:string"/>
+
+                            <!-- ...a rating... -->
+                            <xs:element name="rating">
+                                <xs:complexType>
+                                    <!-- ...with integer attribute scale ranging from 1 to 5... -->
+                                    <xs:attribute name="scale" use="required">
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:integer">
+                                                <xs:minInclusive value="1"/>
+                                                <xs:maxInclusive value="5"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+
+                            <!-- ...and screening -->
+                            <xs:element name="screening">
+                                <xs:complexType mixed="true">
+                                    <!-- ...with simple type element time, which is just a string. -->
+                                    <xs:sequence>
+                                        <xs:element name="time" type="xs:string"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+
+                        </xs:sequence>
+
+                        <!-- And here the attributes: -->
+                        <!-- A genre, which can only be one of 3 strictly determined strings... -->
+                        <xs:attribute name="genre" use="required">
+                            <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                    <xs:enumeration value="drama"/>
+                                    <xs:enumeration value="sci-fi"/>
+                                    <xs:enumeration value="comedy"/>
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:attribute>
+
+                        <!-- ...and a language determining attribute. -->
+                        <xs:attribute name="language" type="xs:language" use="optional"/>
+                    </xs:complexType>
+                </xs:element>
+                
             </xs:sequence>
         </xs:complexType>
     </xs:element>
