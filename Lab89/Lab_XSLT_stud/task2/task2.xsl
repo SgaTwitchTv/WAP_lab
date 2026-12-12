@@ -23,10 +23,9 @@
           </thead>
           
           <tbody>
-            <!-- Here it selects from where to take the data, then the data is taken in the xml and printed in the template created for it, just like functions in cpp for example -->
-            <xsl:apply-templates select="myspace:books/myspace:book[@category='IT']">
-              <xsl:sort select="myspace:title" data-type="text" order="ascending"/>
-            </xsl:apply-templates>
+              <xsl:apply-templates select="myspace:books/myspace:book[@category='IT']">
+                <xsl:sort select="myspace:title"/>
+              </xsl:apply-templates>
           </tbody>
         </table>
       </body>
@@ -60,6 +59,7 @@
         </table>
       </td>
     </tr>
+    
   </xsl:template>
 
   <xsl:template match="myspace:author">

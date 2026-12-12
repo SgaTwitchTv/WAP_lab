@@ -7,6 +7,7 @@
         <html>
             <head>
                 <title>Cinema</title>
+                <link rel="stylesheet" href="cinema.css"/>
             </head>
 
             <body>
@@ -24,7 +25,6 @@
     <xsl:template match="myspace:movie">
         <li>
             <strong>Title: </strong><xsl:value-of select="myspace:title"/>
-            
             <ul>
                 <li>
                     <strong>Genre: </strong> <xsl:value-of select="@genre"/> <strong> | Rating: </strong> <xsl:value-of select="myspace:rating/@scale"/>
@@ -32,6 +32,18 @@
 
                 <li>
                     <strong>Screening: </strong> <xsl:apply-templates select="myspace:screening"/>
+                </li>
+
+                <li>
+                    <span class="muted">
+                        <xsl:choose>
+                            <xsl:when test="@language">
+                                <xsl:text>Original language: </xsl:text>
+                                <xsl:value-of select="@language"/>
+                            </xsl:when>
+                            <xsl:otherwise>Original language not specified</xsl:otherwise>
+                        </xsl:choose>
+                    </span>
                 </li>
             </ul>
         </li>
